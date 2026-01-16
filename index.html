@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Feedback System</title>
+    <meta name="description"
+        content="A comprehensive college feedback system for students, faculty, and administrators">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Authentication View -->
+        <div id="auth-view" class="view active">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1 class="logo">College Feedback System</h1>
+                    <p class="tagline">Empowering Education Through Feedback</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-tab" class="tab-content active">
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                        <div id="login-error" class="error-message"></div>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-tab" class="tab-content">
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="reg-username">Username</label>
+                            <input type="text" id="reg-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-role">Role</label>
+                            <select id="reg-role" required>
+                                <option value="">Select Role</option>
+                                <option value="student">Student</option>
+                                <option value="faculty">Faculty</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div id="student-fields" class="conditional-fields">
+                            <div class="form-group">
+                                <label for="reg-usn">USN (University Seat Number)</label>
+                                <input type="text" id="reg-usn">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                        <div id="register-error" class="error-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="student-view" class="view">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h2>Student Portal</h2>
+                </div>
+                <div class="nav-user">
+                    <span id="student-name"></span>
+                    <button id="student-logout" class="btn btn-secondary">Logout</button>
+                </div>
+            </nav>
+
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar">
+                    <button class="sidebar-btn active" data-section="submit-feedback">
+                        <span class="icon">📝</span>
+                        Submit Feedback
+                    </button>
+                    <button class="sidebar-btn" data-section="feedback-history">
+                        <span class="icon">📊</span>
+                        My Feedback
+                    </button>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Submit Feedback Section -->
+                    <div id="submit-feedback" class="content-section active">
+                        <h2>Submit Feedback</h2>
+                        <form id="feedback-form" class="feedback-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="academic-year">Academic Year</label>
+                                    <select id="academic-year" required>
+                                        <option value="">Select Year</option>
+                                        <option value="2023-24">2023-24</option>
+                                        <option value="2024-25">2024-25</option>
+                                        <option value="2025-26">2025-26</option>
+                                        <option value="2026-27">2026-27</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="semester">Semester</label>
+                                    <select id="semester" required>
+                                        <option value="">Select Semester</option>
+                                        <option value="1">Semester 1</option>
+                                        <option value="2">Semester 2</option>
+                                        <option value="3">Semester 3</option>
+                                        <option value="4">Semester 4</option>
+                                        <option value="5">Semester 5</option>
+                                        <option value="6">Semester 6</option>
+                                        <option value="7">Semester 7</option>
+                                        <option value="8">Semester 8</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Subject Selection</label>
+                                <div class="subject-selection">
+                                    <select id="predefined-subject">
+                                        <option value="">Select from predefined subjects</option>
+                                    </select>
+                                    <span class="or-divider">OR</span>
+                                    <input type="text" id="custom-subject" placeholder="Enter custom subject name">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="faculty-name">Faculty Name</label>
+                                <input type="text" id="faculty-name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Rating</label>
+                                <div class="rating-container">
+                                    <div class="star-rating">
+                                        <input type="radio" id="star5" name="rating" value="5" required>
+                                        <label for="star5">★</label>
+                                        <input type="radio" id="star4" name="rating" value="4">
+                                        <label for="star4">★</label>
+                                        <input type="radio" id="star3" name="rating" value="3">
+                                        <label for="star3">★</label>
+                                        <input type="radio" id="star2" name="rating" value="2">
+                                        <label for="star2">★</label>
+                                        <input type="radio" id="star1" name="rating" value="1">
+                                        <label for="star1">★</label>
+                                    </div>
+                                    <span id="rating-text" class="rating-text">Select a rating</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="comments">Comments (Optional)</label>
+                                <textarea id="comments" rows="4"
+                                    placeholder="Share your detailed feedback..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                            <div id="feedback-success" class="success-message"></div>
+                        </form>
+                    </div>
+
+                    <!-- Feedback History Section -->
+                    <div id="feedback-history" class="content-section">
+                        <h2>My Feedback History</h2>
+                        <div id="history-list" class="feedback-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Faculty Dashboard -->
+        <div id="faculty-view" class="view">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h2>Faculty Portal</h2>
+                </div>
+                <div class="nav-user">
+                    <span id="faculty-name"></span>
+                    <button id="faculty-logout" class="btn btn-secondary">Logout</button>
+                </div>
+            </nav>
+
+            <div class="dashboard-container">
+                <div class="dashboard-content full-width">
+                    <h2>Feedback Reports</h2>
+
+                    <div class="filters-container">
+                        <div class="form-group">
+                            <label for="filter-year">Academic Year</label>
+                            <select id="filter-year">
+                                <option value="">All Years</option>
+                                <option value="2023-24">2023-24</option>
+                                <option value="2024-25">2024-25</option>
+                                <option value="2025-26">2025-26</option>
+                                <option value="2026-27">2026-27</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-semester">Semester</label>
+                            <select id="filter-semester">
+                                <option value="">All Semesters</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-subject">Subject</label>
+                            <select id="filter-subject">
+                                <option value="">All Subjects</option>
+                            </select>
+                        </div>
+                        <button id="apply-filters" class="btn btn-primary">Apply Filters</button>
+                    </div>
+
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3>Total Feedback</h3>
+                            <p id="total-feedback" class="stat-value">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Average Rating</h3>
+                            <p id="avg-rating" class="stat-value">0.0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Subjects</h3>
+                            <p id="total-subjects" class="stat-value">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Performance Analytics Section -->
+                    <div class="analytics-section">
+                        <h3>Performance Analytics</h3>
+                        <div class="charts-container">
+                            <div class="chart-card">
+                                <h4>Rating Distribution</h4>
+                                <canvas id="ratingChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h4>Subject-wise Average Ratings</h4>
+                                <canvas id="subjectChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="charts-container">
+                            <div class="chart-card">
+                                <h4>Feedback Trend Over Time</h4>
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h4>Faculty Performance Comparison</h4>
+                                <canvas id="facultyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="feedback-reports" class="reports-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-view" class="view">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h2>Admin Portal</h2>
+                </div>
+                <div class="nav-user">
+                    <span id="admin-name"></span>
+                    <button id="admin-logout" class="btn btn-secondary">Logout</button>
+                </div>
+            </nav>
+
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar">
+                    <button class="sidebar-btn active" data-section="manage-subjects">
+                        <span class="icon">📚</span>
+                        Manage Subjects
+                    </button>
+                    <button class="sidebar-btn" data-section="view-all-feedback">
+                        <span class="icon">📊</span>
+                        All Feedback
+                    </button>
+                    <button class="sidebar-btn" data-section="performance-analytics">
+                        <span class="icon">📈</span>
+                        Performance Analytics
+                    </button>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Manage Subjects Section -->
+                    <div id="manage-subjects" class="content-section active">
+                        <h2>Manage Subjects</h2>
+
+                        <div class="add-subject-form">
+                            <h3>Add New Subject</h3>
+                            <form id="add-subject-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="subject-semester">Semester</label>
+                                        <select id="subject-semester" required>
+                                            <option value="">Select Semester</option>
+                                            <option value="1">Semester 1</option>
+                                            <option value="2">Semester 2</option>
+                                            <option value="3">Semester 3</option>
+                                            <option value="4">Semester 4</option>
+                                            <option value="5">Semester 5</option>
+                                            <option value="6">Semester 6</option>
+                                            <option value="7">Semester 7</option>
+                                            <option value="8">Semester 8</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="subject-name">Subject Name</label>
+                                        <input type="text" id="subject-name" required
+                                            placeholder="e.g., Data Structures">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Subject</button>
+                                <div id="add-subject-success" class="success-message"></div>
+                            </form>
+                        </div>
+
+                        <div class="subjects-list-container">
+                            <h3>Current Subjects</h3>
+                            <div class="semester-tabs">
+                                <button class="semester-tab active" data-semester="1">Sem 1</button>
+                                <button class="semester-tab" data-semester="2">Sem 2</button>
+                                <button class="semester-tab" data-semester="3">Sem 3</button>
+                                <button class="semester-tab" data-semester="4">Sem 4</button>
+                                <button class="semester-tab" data-semester="5">Sem 5</button>
+                                <button class="semester-tab" data-semester="6">Sem 6</button>
+                                <button class="semester-tab" data-semester="7">Sem 7</button>
+                                <button class="semester-tab" data-semester="8">Sem 8</button>
+                            </div>
+                            <div id="subjects-display" class="subjects-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- View All Feedback Section -->
+                    <div id="view-all-feedback" class="content-section">
+                        <h2>All Feedback Submissions</h2>
+                        <div id="admin-feedback-list" class="feedback-list"></div>
+                    </div>
+
+                    <!-- Performance Analytics Section -->
+                    <div id="performance-analytics" class="content-section">
+                        <h2>System Performance Analytics</h2>
+
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <h3>Total Students</h3>
+                                <p id="admin-total-students" class="stat-value">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total Faculty</h3>
+                                <p id="admin-total-faculty" class="stat-value">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total Feedback</h3>
+                                <p id="admin-total-feedback" class="stat-value">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Overall Rating</h3>
+                                <p id="admin-avg-rating" class="stat-value">0.0</p>
+                            </div>
+                        </div>
+
+                        <div class="charts-container">
+                            <div class="chart-card">
+                                <h4>Semester-wise Feedback Distribution</h4>
+                                <canvas id="adminSemesterChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h4>Overall Rating Distribution</h4>
+                                <canvas id="adminRatingChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="charts-container">
+                            <div class="chart-card">
+                                <h4>Top Rated Subjects</h4>
+                                <canvas id="adminTopSubjectsChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h4>Feedback Submission Timeline</h4>
+                                <canvas id="adminTimelineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data-store.js"></script>
+    <script src="app.js"></script>
+    <script src="student.js"></script>
+    <script src="faculty.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
